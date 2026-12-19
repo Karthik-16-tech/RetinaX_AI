@@ -1,5 +1,7 @@
 # RetinaX AI — Explainable Retinal Screening & Clinical Intelligence Platform
 
+**Live Website:** https://retina-x-ai.vercel.app/
+
 > **Clinical Decision-Support Prototype:** RetinaX AI is an explainable AI and 3D retinal visualization prototype for diabetic retinopathy triage, fundus image quality inspection, and telemedicine routing. It supports—rather than replaces—qualified ophthalmological diagnosis.
 
 RetinaX AI combines a **React + TypeScript + Three.js / WebGL2** interactive frontend with a modular **FastAPI** medical imaging backend supporting **MATLAB / Python image processing**, **CLAHE contrast enhancement**, **PyTorch ICDR 0–4 CNN classification**, **U-Net retinal structure & lesion segmentation**, **Grad-CAM explainability**, **Simulink telemedicine workflow simulation**, and a **patient-specific 3D particle AI Studio**.
