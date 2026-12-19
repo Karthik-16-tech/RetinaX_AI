@@ -1,0 +1,185 @@
+@import "tailwindcss";
+body {
+  font-family: "Urbanist Variable", sans-serif;
+  color: #0a152b;
+  font-weight: 500;
+}
+button,
+a,
+select {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.home,
+.vchat {
+  height: 100dvh;
+  min-height: 480px;
+  background: linear-gradient(108deg, #fff 25%, #fafcff 58%, #e9f3ff);
+}
+header,
+footer {
+  position: absolute;
+  inset-inline: 2.25%;
+  z-index: 4;
+}
+header {
+  top: 2.3%;
+  font-size: clamp(15px, 1.4vw, 24px);
+  font-weight: 600;
+}
+.home header {
+  font-size: clamp(13px, 1.12vw, 18px);
+}
+.home .brand {
+  font-size: 1.55em;
+}
+.brand {
+  font-size: 1.65em;
+  gap: 0.35em;
+  letter-spacing: -0.035em;
+  font-weight: 750;
+}
+.home .brand :is(svg, b),
+dialog a {
+  color: #006aff;
+}
+nav {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  gap: 0.75em;
+}
+nav > * {
+  padding: 0.15em 0.9em;
+}
+nav a {
+  background: #e4efff;
+  border-radius: 99px;
+  color: #0065fa;
+}
+.cta {
+  padding: 0.68em 1.28em;
+  border-radius: 99px;
+  color: white;
+  background: #0067ff;
+  box-shadow: 0 12px 24px #006aff38;
+  gap: 0.5em;
+  font-size: 0.94em;
+}
+button:hover,
+a:hover {
+  opacity: 0.83;
+}
+footer {
+  bottom: 8%;
+  pointer-events: none;
+}
+h1 {
+  font-weight: 750;
+  font-size: min(4.25vw, 8vh);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+h1:before {
+  content: "";
+  display: block;
+  background: #06f;
+  width: 0.75em;
+  height: 0.08em;
+  border-radius: 9px;
+  margin-bottom: 0.35em;
+}
+footer p {
+  text-align: right;
+  font-size: min(1.85vw, 3.5vh);
+  color: #344b6e;
+  line-height: 1.25;
+  margin-bottom: 0.5em;
+  letter-spacing: -0.02em;
+}
+.eye {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(65vw, 105dvh);
+  aspect-ratio: 1;
+  z-index: 2;
+}
+dialog {
+  margin: auto;
+  padding: 26px;
+  width: min(92%, 430px);
+  border-radius: 26px;
+  color: #142749;
+}
+dialog::backdrop {
+  background: #15244066;
+  backdrop-filter: blur(10px);
+}
+dialog p {
+  margin: 1em 0;
+}
+h2 {
+  font-size: 1.6em;
+  font-weight: 750;
+}
+@media (max-aspect-ratio: 1/1) {
+  .eye {
+    width: min(110vw, 78dvh);
+    left: 50%;
+    right: auto;
+    translate: -50%;
+  }
+  footer {
+    inset-inline: 5%;
+    bottom: 6%;
+  }
+  h1 {
+    font-size: 6vw;
+  }
+  footer p {
+    font-size: 2.6vw;
+  }
+}
+@media (max-width: 730px) {
+  header {
+    inset-inline: 4%;
+    font-size: 14px;
+  }
+  nav {
+    top: 135%;
+    gap: 0;
+  }
+  .home .brand {
+    font-size: 1.34em;
+  }
+  .brand {
+    font-size: 1.42em;
+  }
+  .cta {
+    padding: 0.7em 1em;
+  }
+}
+@media (max-aspect-ratio: 3/4) {
+  footer {
+    flex-direction: column;
+    align-items: start;
+    gap: 1em;
+  }
+  footer p {
+    text-align: left;
+    font-size: 4vw;
+  }
+  h1 {
+    font-size: 9vw;
+  }
+  .eye {
+    top: -9%;
+  }
+  .cinematic-title {
+    top: 45% !important;
+  }
+}

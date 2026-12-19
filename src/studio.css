@@ -1,0 +1,576 @@
+.vchat {
+  color: white;
+  background: radial-gradient(#a1b2cd, #51617b);
+  font-size: clamp(16px, 1.16vw, 22px);
+}
+.anatomy {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.vchat .brand svg {
+  color: white;
+}
+.vchat option {
+  color: #192c47;
+}
+.vchat .vc-voice {
+  left: 12%;
+  align-items: center;
+  font-family: inherit;
+}
+.vchat .vc-compose,
+.corner {
+  position: absolute;
+  bottom: 4%;
+  border: 1px solid #ffffff70;
+  backdrop-filter: blur(22px);
+  border-radius: 1.35em;
+}
+.vchat .vc-compose {
+  width: 67%;
+  left: 16.5%;
+}
+.corner,
+.vc-send {
+  display: grid;
+  place-items: center;
+}
+.corner {
+  width: 2.35em;
+  height: 2.35em;
+  background: #ffffff30;
+}
+.vchat:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, #14294320, transparent 28% 65%, #162e4d54);
+}
+.vchat :is(aside, .vc-voice, .corner, .vc-compose) {
+  z-index: 2;
+}
+.vchat aside {
+  position: absolute;
+  top: 15%;
+  right: 0;
+  width: max(296px, 24.5%);
+  bottom: 21%;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  color-scheme: dark;
+}
+.vchat .scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1;
+  padding-right: clamp(12px, 1.8vw, 26px);
+}
+.vchat .scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.vchat .scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.vchat .scroll::-webkit-scrollbar-thumb {
+  background: rgba(182, 194, 214, 0.42);
+  border-radius: 999px;
+}
+.vchat .scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(206, 218, 238, 0.65);
+}
+.vchat .tabs {
+  padding-right: clamp(12px, 1.8vw, 26px);
+}
+.vchat .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4em;
+  font-size: 0.87em;
+  margin-block: 0.45em;
+}
+.vchat aside svg {
+  width: 1.15em;
+}
+.row button {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+}
+.vchat h2 {
+  line-height: 1.2;
+  margin-block: 0.5em;
+  font-size: 1.85em;
+  letter-spacing: -0.025em;
+}
+.vchat aside p {
+  margin-block: 0.85em;
+}
+.vchat [aria-pressed="true"],
+.vchat aside a {
+  color: #b6ebff;
+  font-weight: 750;
+}
+.vchat .pictures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6em;
+  font-size: 0.8em;
+  margin-bottom: 1em;
+}
+.vchat .studio-stage-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25em;
+  margin-top: 0.55em;
+  padding: 0.22em;
+  border-radius: 10px;
+  background: #0b162870;
+  border: 1px solid #ffffff28;
+}
+.vchat .studio-stage-switch button {
+  padding: 0.36em 0.4em;
+  border-radius: 7px;
+  font-size: 0.78em;
+  font-weight: 600;
+  color: #e2e8f0;
+  transition: background-color 0.16s, color 0.16s;
+}
+.vchat .studio-stage-switch button[aria-pressed="true"] {
+  background: #f8fafc;
+  color: #0f172a;
+}
+.vchat .studio-patient-pics {
+  margin-top: 0.6em;
+  margin-bottom: 0.55em;
+}
+.vchat .studio-pic-card {
+  position: relative;
+  background: #ffffff14;
+  border: 1px solid #ffffff2e;
+  border-radius: 12px;
+  padding: 0.35em;
+  transition:
+    border-color 0.16s,
+    background-color 0.16s,
+    box-shadow 0.16s;
+}
+.vchat .studio-pic-card.active-3d {
+  border-color: #93c5fd;
+  background: #2563eb3d;
+  box-shadow: 0 0 0 2px #93c5fd44;
+}
+.vchat .studio-pic-card > button:first-child {
+  width: 100%;
+  text-align: left;
+  display: block;
+}
+.vchat .studio-pic-card img {
+  width: 100%;
+  height: 86px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 0.25em;
+}
+.vchat .studio-pic-card span {
+  display: block;
+  padding-right: 1.4em;
+  line-height: 1.2;
+}
+.vchat .studio-pic-zoom {
+  position: absolute;
+  right: 0.35em;
+  bottom: 0.3em;
+  width: 1.45em;
+  height: 1.45em;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: #ffffff1f;
+  color: #e6f2ff;
+  font-size: 0.9em;
+}
+.vchat .studio-3d-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  margin: -0.25em 0 0.55em;
+  padding: 0.35em 0.65em;
+  border-radius: 10px;
+  background: #2563eb3b;
+  border: 1px solid #93c5fd66;
+  font-size: 0.74em;
+  color: #e0f2fe;
+}
+.vchat .studio-3d-banner button {
+  color: #b6ebff;
+  font-weight: 700;
+  text-decoration: underline;
+}
+.vchat .patient-meta {
+  display: grid;
+  gap: 0.28em;
+  margin: 0.55em 0;
+  padding: 0.5em 0.7em;
+  border-radius: 12px;
+  background: #1426424a;
+  border: 1px solid #ffffff28;
+  font-size: 0.8em;
+}
+.vchat .patient-meta > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6em;
+  line-height: 1.3;
+}
+.vchat .patient-meta span {
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+.vchat .patient-meta strong {
+  text-align: right;
+  font-weight: 680;
+}
+.vchat .guide-switch {
+  font-size: 0.82em;
+  color: #b6ebff;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.vchat .studio-benchmarks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4em;
+  margin: 0.45em 0 0.6em;
+  font-size: 0.72em;
+}
+.vchat .studio-benchmarks span {
+  padding: 0.42em 0.45em;
+  border-radius: 10px;
+  background: #ffffff14;
+  border: 1px solid #ffffff28;
+  text-align: center;
+  line-height: 1.25;
+}
+.vchat .studio-benchmarks strong {
+  display: block;
+  font-size: 1.15em;
+  color: #b6ebff;
+}
+.vchat .studio-pipeline {
+  display: grid;
+  gap: 0.6em;
+  font-size: 0.85em;
+  line-height: 1.42;
+}
+.vchat .studio-pipeline > div {
+  padding: 0.55em 0.72em;
+  border-radius: 12px;
+  background: #0f1f3738;
+  border: 1px solid #ffffff1e;
+}
+.vchat .studio-pipeline strong {
+  display: block;
+  color: #cfefff;
+  font-size: 0.96em;
+  margin-bottom: 0.2em;
+}
+.vchat .studio-pipeline p {
+  margin-block: 0;
+  opacity: 0.94;
+}
+.vchat .studio-nav-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45em;
+  margin: 0.5em 0 0.65em;
+}
+.vchat .studio-nav-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  padding: 0.48em 0.65em;
+  border-radius: 10px;
+  font-size: 0.78em;
+  font-weight: 700;
+  background: #ffffff24;
+  border: 1px solid #ffffff3d;
+  color: #ffffff;
+}
+.vchat .studio-nav-actions button:first-child {
+  background: linear-gradient(150deg, #3786fb, #1864e0);
+  border-color: #7bb4ff;
+}
+.vchat .studio-nav-actions svg {
+  width: 1em;
+  height: 1em;
+}
+.vchat .studio-findings {
+  margin: 0.6em 0;
+  padding: 0.6em 0.72em;
+  border-radius: 14px;
+  background: #0f1f3742;
+  border: 1px solid #ffffff24;
+  font-size: 0.8em;
+}
+.vchat .studio-findings-head {
+  display: grid;
+  gap: 0.42em;
+  margin-bottom: 0.5em;
+}
+.vchat .studio-findings-head > strong {
+  display: block;
+  color: #cfefff;
+  font-size: 0.94em;
+}
+.vchat .studio-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25em;
+  padding: 0.2em;
+  border-radius: 10px;
+  background: #0b16288a;
+  border: 1px solid #ffffff22;
+}
+.vchat .studio-mode-switch button {
+  padding: 0.34em 0.45em;
+  border-radius: 7px;
+  font-size: 0.78em;
+  font-weight: 600;
+  color: #cbd5e1;
+  transition: background-color 0.16s, color 0.16s;
+}
+.vchat .studio-mode-switch button[aria-pressed="true"] {
+  background: linear-gradient(150deg, #f8fafc, #dbeafe);
+  color: #0f172a;
+}
+.vchat .studio-status-note {
+  display: block;
+  margin: 0.2em 0 0.35em;
+  color: #fde68a;
+  font-size: 0.85em;
+  line-height: 1.35;
+}
+.vchat .studio-complete-btn {
+  margin-top: 0.48em;
+  padding: 0.34em 0.68em;
+  border-radius: 8px;
+  background: #ffffff20;
+  border: 1px solid #ffffff38;
+  color: #f8fafc;
+  font-size: 0.82em;
+  font-weight: 650;
+}
+.vchat .studio-3d-annotation {
+  position: fixed;
+  left: 2rem;
+  bottom: 5.75rem;
+  z-index: 6;
+  max-width: min(360px, 42vw);
+  pointer-events: none;
+}
+.vchat .studio-anno-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: 12px;
+  padding: 0.55rem 0.85rem;
+  color: #0f172a;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+}
+.vchat .studio-anno-card strong {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.vchat .studio-anno-card span {
+  display: block;
+  margin-top: 0.14rem;
+  font-size: 0.75rem;
+  color: #475569;
+  line-height: 1.35;
+}
+.vchat .studio-3d-annotation small {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.2rem 0.58rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.68);
+  color: #e2e8f0;
+  font-size: 0.68rem;
+  letter-spacing: 0.01em;
+}
+.vchat .studio-finding-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  height: 2.05em;
+}
+.vchat .studio-finding-switch {
+  width: 1.9em;
+  padding: 0.1em;
+  border-radius: 2em;
+  background: #ffffff38;
+  flex-shrink: 0;
+}
+.vchat .studio-finding-switch span {
+  display: block;
+  width: 0.78em;
+  height: 0.78em;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.16s;
+}
+.vchat .studio-finding-switch[aria-checked="true"] {
+  background: linear-gradient(120deg, #246aff, #4ea4ff);
+}
+.vchat .studio-finding-switch[aria-checked="true"] span {
+  transform: translateX(0.92em);
+}
+.vchat .studio-finding-pick {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  height: 100%;
+  border-bottom: 1px solid #ffffff1a;
+  text-align: left;
+  color: #f1f5ff;
+}
+.vchat .studio-finding-row:last-of-type .studio-finding-pick {
+  border-bottom: 0;
+}
+.vchat .studio-finding-pick[aria-pressed="true"] {
+  font-weight: 750;
+  color: #b6ebff;
+}
+.vchat .studio-finding-pick svg:first-child {
+  width: 1.85em;
+  flex-shrink: 0;
+}
+.vchat .studio-finding-pick svg:last-child {
+  width: 1em;
+  margin-left: auto;
+  opacity: 0.7;
+}
+.vchat .studio-finding-detail {
+  margin-top: 0.5em;
+  padding-top: 0.5em;
+  border-top: 1px solid #ffffff22;
+  font-size: 0.92em;
+  line-height: 1.38;
+}
+.vchat .studio-finding-detail b {
+  display: block;
+  color: #b6ebff;
+  margin-bottom: 0.2em;
+}
+.vchat .studio-finding-detail p {
+  margin: 0;
+  opacity: 0.94;
+}
+.vchat .studio-icdr-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.28em;
+  margin: 0.45em 0;
+  font-size: 0.68em;
+  text-align: center;
+}
+.vchat .studio-icdr-strip span {
+  padding: 0.35em 0.2em;
+  border-radius: 8px;
+  background: #ffffff14;
+  border: 1px solid #ffffff20;
+  color: #dbe6fa;
+}
+.vchat .studio-icdr-strip b {
+  display: block;
+  font-size: 1.15em;
+}
+.vchat .studio-icdr-strip .active {
+  background: #2563eb;
+  border-color: #93c5fd;
+  color: #ffffff;
+}
+.vchat dialog {
+  width: min(90vw, 810px);
+}
+.vchat dialog img {
+  max-height: 76vh;
+  margin: auto;
+}
+@media (max-width: 1000px) {
+  .vchat aside {
+    width: 28%;
+    font-size: 14px;
+  }
+  .vchat .row {
+    flex-wrap: wrap;
+  }
+  .vchat .vc-voice {
+    left: 13%;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .vchat aside {
+    top: 54%;
+    bottom: 15%;
+    width: 95%;
+    right: 0;
+    padding-left: 5%;
+    gap: 0;
+  }
+  .vchat .vc-voice {
+    width: 32vw;
+    top: 10%;
+    left: 16%;
+  }
+  .vchat .vc-compose {
+    width: 96%;
+    left: 2%;
+    bottom: 1%;
+    gap: 0.5em;
+    padding: 0.5em;
+    font-size: 14px;
+  }
+  .corner {
+    top: 44%;
+    bottom: auto;
+  }
+  .vchat .vc-voice [aria-live] {
+    font-size: 11px;
+  }
+  .vchat .vc-wave {
+    margin-top: 0;
+    gap: 1px;
+  }
+  .vchat h2 {
+    font-size: 1.4em;
+    margin: 0;
+  }
+  .vchat .vc-voice canvas {
+    max-height: 20vh;
+  }
+  .vchat .studio-3d-annotation {
+    top: 41%;
+    bottom: auto;
+    left: 1rem;
+    max-width: min(300px, 72vw);
+  }
+}
+
+@media(max-width:760px),(max-aspect-ratio:1/1){
+.vchat:before{background:linear-gradient(#112d512b,transparent 35%,#12284877 57%,#182e4a80 78%,transparent)}
+.vchat .vc-voice{top:9%;left:14%;width:28vw}
+}

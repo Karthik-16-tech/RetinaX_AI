@@ -1,0 +1,7 @@
+node_modules
+dist
+.env*
+*.local
+backend/retinax.db
+backend/storage/
+backend/**/__pycache__/
