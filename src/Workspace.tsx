@@ -112,60 +112,63 @@ export default function Workspace({
     });
   }, [intake]);
 
+  const pendingKey = (["right", "left"] as const)
+    .filter((s) => backendSession.eyes[s] && !backendSession.eyes[s]!.segmentation)
+    .join(",");
+
   useEffect(() => {
     if (
       !backendSession.backendConnected ||
       !backendSession.analysisId ||
-      !backendSession.accessToken
+      !backendSession.accessToken ||
+      !pendingKey
     )
       return;
     const aid = backendSession.analysisId;
     const tok = backendSession.accessToken;
-    const pendingSides = (["right", "left"] as const).filter((s) => {
-      const e = backendSession.eyes[s];
-      return e && !e.segmentation && !pipelineRanRef.current.has(`${aid}:${s}`);
-    });
+    const pendingSides = pendingKey
+      .split(",")
+      .filter((s): s is "right" | "left" => s === "right" || s === "left")
+      .filter((s) => !pipelineRanRef.current.has(`${aid}:${s}`));
     if (!pendingSides.length) return;
 
     pendingSides.forEach((s) => pipelineRanRef.current.add(`${aid}:${s}`));
-    let active = true;
+    let cancelled = false;
     (async () => {
       setBackendSession((p) => ({
         ...p,
         processing: true,
         stageLabel: "Identifying retinal structures...",
       }));
+      const updatedEyes: Partial<Record<"right" | "left", typeof backendSession.eyes.right>> = {};
       for (const s of pendingSides) {
         const res = await runFullBackendPipeline({
           analysisId: aid,
           accessToken: tok,
           eyeSide: s,
           onStage: (lbl) => {
-            if (active) setBackendSession((p) => ({ ...p, stageLabel: lbl }));
+            if (!cancelled)
+              setBackendSession((p) => ({ ...p, stageLabel: lbl }));
           },
         });
-        if (!active || !res) continue;
-        setBackendSession((p) => ({
-          ...p,
-          eyes: { ...p.eyes, [s]: res },
-        }));
+        if (!cancelled && res) updatedEyes[s] = res;
       }
       const fresh = await fetchAnalysisBundle(aid, tok);
-      if (active) {
+      if (!cancelled) {
         setBackendSession((p) => ({
           ...p,
           processing: false,
           stageLabel: "Analysis ready",
-          eyes: fresh?.eyes || p.eyes,
+          eyes: fresh?.eyes || { ...p.eyes, ...updatedEyes },
           telemedicine: fresh?.telemedicine ?? p.telemedicine,
           capabilities: fresh?.capabilities ?? p.capabilities,
         }));
       }
     })();
     return () => {
-      active = false;
+      cancelled = true;
     };
-  }, [backendSession.analysisId, backendSession.accessToken, backendSession.backendConnected, backendSession.eyes]);
+  }, [backendSession.analysisId, backendSession.accessToken, backendSession.backendConnected, pendingKey]);
 
   const right =
     usePhoto(intake?.data.get("right")) ||
